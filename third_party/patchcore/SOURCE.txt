@@ -1,0 +1,4 @@
+Copied unmodified from https://github.com/amazon-science/patchcore-inspection
+commit fcaa92f124fb1ad74a7acf56726decd4b27cbcad, file src/patchcore/sampler.py
+License: Apache-2.0 (see LICENSE in this folder).
+Used: ApproximateGreedyCoresetSampler (greedy coreset) and RandomSampler (random baseline).

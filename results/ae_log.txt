@@ -1,0 +1,13 @@
+cable_p20_s0: AUROC 0.617 pixel 0.911 best ep 88/100 dev MSE 0.00523 time 201s
+cable_p20_s1: AUROC 0.619 pixel 0.895 best ep 92/100 dev MSE 0.00559 time 142s
+cable_p20_s2: AUROC 0.632 pixel 0.908 best ep 93/100 dev MSE 0.00508 time 562s
+metal_nut_p20_s0: AUROC 0.718 pixel 0.941 best ep 93/100 dev MSE 0.00252 time 625s
+metal_nut_p20_s1: AUROC 0.719 pixel 0.942 best ep 99/100 dev MSE 0.00254 time 521s
+metal_nut_p20_s2: AUROC 0.784 pixel 0.949 best ep 97/100 dev MSE 0.00212 time 243s
+cable_p100_s0: AUROC 0.646 pixel 0.922 best ep 42/57 dev MSE 0.00335 time 756s
+cable_p100_s1: AUROC 0.632 pixel 0.932 best ep 74/89 dev MSE 0.00328 time 506s
+cable_p100_s2: AUROC 0.638 pixel 0.913 best ep 45/60 dev MSE 0.00357 time 291s
+metal_nut_p100_s0: AUROC 0.798 pixel 0.953 best ep 82/97 dev MSE 0.00132 time 466s
+metal_nut_p100_s1: AUROC 0.820 pixel 0.956 best ep 100/100 dev MSE 0.00116 time 495s
+metal_nut_p100_s2: AUROC 0.829 pixel 0.958 best ep 95/100 dev MSE 0.00109 time 489s
+ALLDONE

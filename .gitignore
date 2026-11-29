@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+# never commit the images (CC BY-NC-SA: no redistribution)
+mvtec_ad/
+*.tar.xz
+# cached features and model weights are large
+cache/
+checkpoints/
+# large or regenerable outputs (rerun scripts 05-08 to recreate)
+results/**/*.pt
+results/**/*.npz
+*.pth

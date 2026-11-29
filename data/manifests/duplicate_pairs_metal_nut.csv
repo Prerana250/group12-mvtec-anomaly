@@ -1,0 +1,2 @@
+image_a,image_b,split_a,split_b,kind,texture_corr
+metal_nut/train/good/140.png,metal_nut/train/good/166.png,train,train,near,0.881

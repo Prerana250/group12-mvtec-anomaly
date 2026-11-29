@@ -1,0 +1,95 @@
+# Group 12: How many normal images does a memory-bank anomaly detector need?
+
+MVTec AD, cable + metal nut. Status at the progress report: data ready, both baselines and the
+budget sweep / ablations run on VALIDATION data (synthetic defects), test set untouched.
+Step 4 (GPU pilot on the RTX 3060) is still to do. Data findings: `DATA_NOTES.md`;
+report figures, tables and fact sheet: `report_figures/`.
+
+## Setup
+
+```bash
+python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+# For the RTX 3060, install the CUDA build of PyTorch from https://pytorch.org first.
+```
+
+Download MVTec AD from https://www.mvtec.com/company/research/datasets/mvtec-ad (academic form),
+extract it, and keep it **outside** this repo (the license does not allow redistributing it).
+You only need the `cable/` and `metal_nut/` folders.
+
+## Week 1 checklist (run in order)
+
+| Step | Command | What it produces |
+|---|---|---|
+| 0. Test the code on fake data (optional, 1 min) | `python tests/make_fake_mvtec.py --out /tmp/fake` then run steps 1–3 with `--data-root /tmp/fake`, then **delete `data/manifests/*`** | nothing to keep |
+| 1. Check the dataset | `python scripts/01_verify_dataset.py --data-root PATH` | `data/manifests/file_hashes.csv` |
+| 1b. Compare HF copy vs official | `... --data-root HF_PATH --compare-to OFFICIAL_PATH` | list of differing files |
+| 2. Duplicate audit | `python scripts/02_duplicate_audit.py --data-root PATH` | `duplicate_pairs_*.csv`, `duplicate_groups_*.csv` |
+| 3. Splits + nested subsets | `python scripts/03_make_splits.py --data-root PATH` | `splits_*.json`, `test_*.csv` |
+| 4. GPU pilot | `python scripts/04_pilot_timing.py --data-root PATH --category cable` | `results/pilot_timing.csv` |
+
+Run step 2, then open a few pairs from `duplicate_top_<category>.csv` side by side, zoomed in
+on the surface texture. If the threshold looks wrong, change `NEAR_DUP_MIN_CORR` in
+`src/config.py` **before** step 3. (Already done for both categories; see `DATA_NOTES.md`.)
+
+Any script can run on one category: add `--categories metal_nut` or `--categories cable`.
+
+**Commit everything in `data/manifests/`.** Those files are the frozen splits. Step 3 refuses
+to overwrite them unless you pass `--force`, which is a team decision, not a personal one.
+
+Week 1 is done when: step 1 prints `OK`, the audit has been reviewed, manifests are committed,
+and `results/pilot_timing.csv` has a real row from the 3060.
+
+## How the splits work
+
+- `train/good` → three disjoint pools: **fit** (144 / 140), **dev** (20), **calib** (60).
+  Near-duplicate groups are never split across pools.
+- Budgets are **percentages of the fit pool**: 5%, 20%, 50%, 100%, rounded to whole images
+  (cable 7/29/72/144, metal nut 7/28/70/140). Team decision, 28 Nov 2026.
+- For each seed (0, 1, 2) the fit pool is shuffled once and every budget takes the first k
+  images, so smaller budgets are always inside larger ones.
+- The pool split uses one fixed seed (`SPLIT_SEED = 12`) and is the same for all experiments.
+
+## Using the data in your component
+
+```python
+from src.data import MVTecPool, MVTecTest
+fit  = MVTecPool(root, "cable", pool="fit", seed=0, percent=20)  # bank / AE training (29 imgs)
+dev  = MVTecPool(root, "cable", pool="dev")                      # checkpoints, hyperparams
+cal  = MVTecPool(root, "cable", pool="calib")                    # thresholds only
+test = MVTecTest(root, "cable")   # image, label, defect_type, mask. Score ONCE, at the end.
+```
+
+Images are resized whole to 256×256 with ImageNet normalisation. Use
+`normalize=False` for [0,1] tensors (e.g. the autoencoder's target).
+
+## Layout
+
+```
+src/config.py        all frozen numbers (counts, pool sizes, budgets, seeds)
+src/io_utils.py      folder scanning, hashing, CSV/JSON
+src/data.py          the shared loader (reads manifests only)
+scripts/01-04        Week 1 steps
+tests/               fake-dataset generator
+data/manifests/      committed split files (empty until you run steps 1-3)
+```
+
+## Progress-report experiments (validation only; the test set is never read)
+
+Needs the ResNet-18 ImageNet weights file `resnet18-f37072fd.pth`
+(https://download.pytorch.org/models/resnet18-f37072fd.pth). Every run is seeded.
+
+| Step | Command | Output | Time on a 2-core CPU |
+|---|---|---|---|
+| 5. Cache + synthetic validation set | `python scripts/05_prepare_cache.py --data-root PATH` | `cache/*_normals.npz`, `cache/*_val.npz` | ~20 s |
+| 6. Sanity checks | `python scripts/06_sanity_checks.py PATH` | `results/sanity.json` | ~1.5 min |
+| 7. Autoencoder | `python scripts/07_train_ae.py --category cable --percent 100 --seed 0` (x 2 categories x 20/100% x seeds 0-2) | `results/ae/*` | 3-15 min per run |
+| 8. PatchCore + budget sweep + ablations | `python scripts/08_patchcore.py --weights resnet18-f37072fd.pth` | `results/patchcore/*` | ~45 min total |
+| 9. Tables + figures | `python scripts/09_report_figures.py` | `report_figures/` | ~2 min |
+| 10. Coverage-gap analysis | `python scripts/10_coverage_check.py` | `results/coverage.json`, fig 7 | ~3 min |
+| 11. Random-bank capacity sweep | `python scripts/11_random_capacity.py` | `results/random_capacity.json` | ~10 min |
+| 12. AE score pooling | `python scripts/12_ae_score_pooling.py` | `results/ae_pooling.json` | ~2 min |
+
+Synthetic validation defects (cut-paste, scratch, blotch) are pasted on the 20 dev normals
+only (`src/synth.py`); thresholds come from the 60 calibration normals (`src/metrics.py`).
+The PatchCore samplers are the unmodified reference code in `third_party/patchcore/` (Apache-2.0).
