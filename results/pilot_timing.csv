@@ -1,0 +1,3 @@
+device,category,batch_size,images_timed,images_per_s,peak_mem_mib,pretrained,torch
+Tesla T4,cable,8,120,510.20,130,True,2.14.1+cu130
+Tesla T4,metal_nut,8,116,556.91,130,True,2.14.1+cu130

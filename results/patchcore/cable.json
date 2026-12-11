@@ -13,8 +13,8 @@
    "scratch": 0.9025,
    "blotch": 0.97
   },
-  "val_pixel_auroc": 0.9888695225994434,
-  "threshold": 2.994091033935547,
+  "val_pixel_auroc": 0.9888695010895598,
+  "threshold": 2.9940896034240723,
   "at_threshold": {
    "tp": 40,
    "fn": 20,
@@ -23,7 +23,7 @@
    "recall": 0.6666666666666666,
    "recall_ci": [
     0.5331273252571693,
-    0.7831305545688296
+    0.7831305545688299
    ],
    "fpr": 0.0,
    "fpr_ci": [
@@ -31,9 +31,10 @@
     0.1684334709830853
    ]
   },
-  "bank_build_s": 56.83,
-  "infer_ms_per_img_cpu_excl_features": 44.66,
-  "feature_ms_per_img_cpu": 63.88,
+  "device": "Tesla T4",
+  "bank_build_s": 0.8,
+  "infer_ms_per_img_cpu_excl_features": 4.75,
+  "feature_ms_per_img_cpu": 5.14,
   "bank_bytes_float32": 3145728
  },
  {
@@ -50,8 +51,8 @@
    "scratch": 0.9425,
    "blotch": 0.9825
   },
-  "val_pixel_auroc": 0.9896046090111242,
-  "threshold": 3.020897150039673,
+  "val_pixel_auroc": 0.9896045767392,
+  "threshold": 3.020902633666992,
   "at_threshold": {
    "tp": 40,
    "fn": 20,
@@ -60,7 +61,7 @@
    "recall": 0.6666666666666666,
    "recall_ci": [
     0.5331273252571693,
-    0.7831305545688296
+    0.7831305545688299
    ],
    "fpr": 0.0,
    "fpr_ci": [
@@ -68,9 +69,10 @@
     0.1684334709830853
    ]
   },
-  "bank_build_s": 4.82,
-  "infer_ms_per_img_cpu_excl_features": 39.44,
-  "feature_ms_per_img_cpu": 63.88,
+  "device": "Tesla T4",
+  "bank_build_s": 0.84,
+  "infer_ms_per_img_cpu_excl_features": 3.72,
+  "feature_ms_per_img_cpu": 5.14,
   "bank_bytes_float32": 3145728
  },
  {
@@ -87,8 +89,8 @@
    "scratch": 0.93,
    "blotch": 0.9425
   },
-  "val_pixel_auroc": 0.9879947739339418,
-  "threshold": 2.963332176208496,
+  "val_pixel_auroc": 0.98799473011909,
+  "threshold": 2.963331937789917,
   "at_threshold": {
    "tp": 43,
    "fn": 17,
@@ -97,7 +99,7 @@
    "recall": 0.7166666666666667,
    "recall_ci": [
     0.5855639310501699,
-    0.8254947164856249
+    0.8254947164856248
    ],
    "fpr": 0.05,
    "fpr_ci": [
@@ -105,9 +107,10 @@
     0.24873276277202777
    ]
   },
-  "bank_build_s": 7.0,
-  "infer_ms_per_img_cpu_excl_features": 39.44,
-  "feature_ms_per_img_cpu": 63.88,
+  "device": "Tesla T4",
+  "bank_build_s": 0.8,
+  "infer_ms_per_img_cpu_excl_features": 3.9,
+  "feature_ms_per_img_cpu": 5.14,
   "bank_bytes_float32": 3145728
  },
  {
@@ -124,8 +127,8 @@
    "scratch": 0.9175,
    "blotch": 0.965
   },
-  "val_pixel_auroc": 0.9900854541795365,
-  "threshold": 2.765214681625366,
+  "val_pixel_auroc": 0.9900854672558419,
+  "threshold": 2.7652194499969482,
   "at_threshold": {
    "tp": 46,
    "fn": 14,
@@ -142,9 +145,10 @@
     0.24873276277202777
    ]
   },
-  "bank_build_s": 23.82,
-  "infer_ms_per_img_cpu_excl_features": 44.18,
-  "feature_ms_per_img_cpu": 63.88,
+  "device": "Tesla T4",
+  "bank_build_s": 0.71,
+  "infer_ms_per_img_cpu_excl_features": 3.44,
+  "feature_ms_per_img_cpu": 5.14,
   "bank_bytes_float32": 3145728
  },
  {
@@ -155,14 +159,14 @@
   "n_fit": 29,
   "n_patches": 29696,
   "seed": 1,
-  "val_auroc": 0.9666666666666667,
+  "val_auroc": 0.9608333333333333,
   "val_auroc_by_type": {
-   "cutpaste": 0.9675,
-   "scratch": 0.9325,
-   "blotch": 1.0
+   "cutpaste": 0.9625,
+   "scratch": 0.9275,
+   "blotch": 0.9925
   },
-  "val_pixel_auroc": 0.9909293050119179,
-  "threshold": 2.8020458221435547,
+  "val_pixel_auroc": 0.990970070443756,
+  "threshold": 2.802039384841919,
   "at_threshold": {
    "tp": 46,
    "fn": 14,
@@ -179,9 +183,10 @@
     0.1684334709830853
    ]
   },
-  "bank_build_s": 21.58,
-  "infer_ms_per_img_cpu_excl_features": 40.34,
-  "feature_ms_per_img_cpu": 63.88,
+  "device": "Tesla T4",
+  "bank_build_s": 0.69,
+  "infer_ms_per_img_cpu_excl_features": 3.39,
+  "feature_ms_per_img_cpu": 5.14,
   "bank_bytes_float32": 3145728
  },
  {
@@ -198,8 +203,8 @@
    "scratch": 0.955,
    "blotch": 0.9625
   },
-  "val_pixel_auroc": 0.9895967135918641,
-  "threshold": 2.7333474159240723,
+  "val_pixel_auroc": 0.989596709147908,
+  "threshold": 2.733346939086914,
   "at_threshold": {
    "tp": 48,
    "fn": 12,
@@ -216,9 +221,10 @@
     0.1684334709830853
    ]
   },
-  "bank_build_s": 17.31,
-  "infer_ms_per_img_cpu_excl_features": 38.26,
-  "feature_ms_per_img_cpu": 63.88,
+  "device": "Tesla T4",
+  "bank_build_s": 0.69,
+  "infer_ms_per_img_cpu_excl_features": 3.45,
+  "feature_ms_per_img_cpu": 5.14,
   "bank_bytes_float32": 3145728
  },
  {
@@ -235,8 +241,8 @@
    "scratch": 0.965,
    "blotch": 0.9925
   },
-  "val_pixel_auroc": 0.9909861468596998,
-  "threshold": 2.6511037349700928,
+  "val_pixel_auroc": 0.9909861273233304,
+  "threshold": 2.6511073112487793,
   "at_threshold": {
    "tp": 54,
    "fn": 6,
@@ -253,9 +259,10 @@
     0.24873276277202777
    ]
   },
-  "bank_build_s": 47.05,
-  "infer_ms_per_img_cpu_excl_features": 39.77,
-  "feature_ms_per_img_cpu": 63.88,
+  "device": "Tesla T4",
+  "bank_build_s": 1.41,
+  "infer_ms_per_img_cpu_excl_features": 3.43,
+  "feature_ms_per_img_cpu": 5.14,
   "bank_bytes_float32": 3145728
  },
  {
@@ -272,8 +279,8 @@
    "scratch": 0.99,
    "blotch": 1.0
   },
-  "val_pixel_auroc": 0.9912952213393711,
-  "threshold": 2.6271703243255615,
+  "val_pixel_auroc": 0.9912952323711727,
+  "threshold": 2.627166509628296,
   "at_threshold": {
    "tp": 54,
    "fn": 6,
@@ -290,9 +297,10 @@
     0.1684334709830853
    ]
   },
-  "bank_build_s": 52.85,
-  "infer_ms_per_img_cpu_excl_features": 45.55,
-  "feature_ms_per_img_cpu": 63.88,
+  "device": "Tesla T4",
+  "bank_build_s": 1.42,
+  "infer_ms_per_img_cpu_excl_features": 3.43,
+  "feature_ms_per_img_cpu": 5.14,
   "bank_bytes_float32": 3145728
  },
  {
@@ -309,7 +317,7 @@
    "scratch": 0.97,
    "blotch": 0.9775
   },
-  "val_pixel_auroc": 0.9909228951660182,
+  "val_pixel_auroc": 0.990954401409388,
   "threshold": 2.6671156883239746,
   "at_threshold": {
    "tp": 52,
@@ -327,9 +335,10 @@
     0.24873276277202777
    ]
   },
-  "bank_build_s": 57.38,
-  "infer_ms_per_img_cpu_excl_features": 38.42,
-  "feature_ms_per_img_cpu": 63.88,
+  "device": "Tesla T4",
+  "bank_build_s": 1.45,
+  "infer_ms_per_img_cpu_excl_features": 3.76,
+  "feature_ms_per_img_cpu": 5.14,
   "bank_bytes_float32": 3145728
  },
  {
@@ -346,8 +355,8 @@
    "scratch": 0.9825,
    "blotch": 0.9925
   },
-  "val_pixel_auroc": 0.9917645140249824,
-  "threshold": 2.591801404953003,
+  "val_pixel_auroc": 0.9917645181991777,
+  "threshold": 2.591796875,
   "at_threshold": {
    "tp": 57,
    "fn": 3,
@@ -364,9 +373,10 @@
     0.24873276277202777
    ]
   },
-  "bank_build_s": 123.89,
-  "infer_ms_per_img_cpu_excl_features": 39.02,
-  "feature_ms_per_img_cpu": 63.88,
+  "device": "Tesla T4",
+  "bank_build_s": 2.68,
+  "infer_ms_per_img_cpu_excl_features": 3.41,
+  "feature_ms_per_img_cpu": 5.14,
   "bank_bytes_float32": 3145728
  },
  {
@@ -383,8 +393,8 @@
    "scratch": 0.9725,
    "blotch": 0.9875
   },
-  "val_pixel_auroc": 0.9912092395199785,
-  "threshold": 2.6406452655792236,
+  "val_pixel_auroc": 0.9912092527524613,
+  "threshold": 2.6406524181365967,
   "at_threshold": {
    "tp": 54,
    "fn": 6,
@@ -401,9 +411,10 @@
     0.24873276277202777
    ]
   },
-  "bank_build_s": 127.26,
-  "infer_ms_per_img_cpu_excl_features": 39.86,
-  "feature_ms_per_img_cpu": 63.88,
+  "device": "Tesla T4",
+  "bank_build_s": 2.66,
+  "infer_ms_per_img_cpu_excl_features": 3.38,
+  "feature_ms_per_img_cpu": 5.14,
   "bank_bytes_float32": 3145728
  },
  {
@@ -420,8 +431,8 @@
    "scratch": 0.985,
    "blotch": 0.9925
   },
-  "val_pixel_auroc": 0.991089654790195,
-  "threshold": 2.5748114585876465,
+  "val_pixel_auroc": 0.9910896603841844,
+  "threshold": 2.574819564819336,
   "at_threshold": {
    "tp": 57,
    "fn": 3,
@@ -438,9 +449,10 @@
     0.24873276277202777
    ]
   },
-  "bank_build_s": 144.12,
-  "infer_ms_per_img_cpu_excl_features": 44.84,
-  "feature_ms_per_img_cpu": 63.88,
+  "device": "Tesla T4",
+  "bank_build_s": 2.67,
+  "infer_ms_per_img_cpu_excl_features": 3.49,
+  "feature_ms_per_img_cpu": 5.14,
   "bank_bytes_float32": 3145728
  },
  {
@@ -457,8 +469,8 @@
    "scratch": 0.8575,
    "blotch": 0.9125
   },
-  "val_pixel_auroc": 0.986841463190333,
-  "threshold": 3.07356858253479,
+  "val_pixel_auroc": 0.9868414523998964,
+  "threshold": 3.073568105697632,
   "at_threshold": {
    "tp": 37,
    "fn": 23,
@@ -475,9 +487,10 @@
     0.1684334709830853
    ]
   },
+  "device": "Tesla T4",
   "bank_build_s": 0.0,
-  "infer_ms_per_img_cpu_excl_features": 47.99,
-  "feature_ms_per_img_cpu": 63.88,
+  "infer_ms_per_img_cpu_excl_features": 3.74,
+  "feature_ms_per_img_cpu": 5.14,
   "bank_bytes_float32": 3145728
  },
  {
@@ -494,8 +507,8 @@
    "scratch": 0.8975,
    "blotch": 0.9375
   },
-  "val_pixel_auroc": 0.9884899059811778,
-  "threshold": 3.030921459197998,
+  "val_pixel_auroc": 0.9884899025026818,
+  "threshold": 3.030923843383789,
   "at_threshold": {
    "tp": 40,
    "fn": 20,
@@ -504,7 +517,7 @@
    "recall": 0.6666666666666666,
    "recall_ci": [
     0.5331273252571693,
-    0.7831305545688296
+    0.7831305545688299
    ],
    "fpr": 0.0,
    "fpr_ci": [
@@ -512,9 +525,10 @@
     0.1684334709830853
    ]
   },
+  "device": "Tesla T4",
   "bank_build_s": 0.0,
-  "infer_ms_per_img_cpu_excl_features": 43.84,
-  "feature_ms_per_img_cpu": 63.88,
+  "infer_ms_per_img_cpu_excl_features": 3.83,
+  "feature_ms_per_img_cpu": 5.14,
   "bank_bytes_float32": 3145728
  },
  {
@@ -531,8 +545,8 @@
    "scratch": 0.8775,
    "blotch": 0.8925
   },
-  "val_pixel_auroc": 0.9865114093758848,
-  "threshold": 3.0873637199401855,
+  "val_pixel_auroc": 0.9865113967965073,
+  "threshold": 3.087366819381714,
   "at_threshold": {
    "tp": 34,
    "fn": 26,
@@ -549,9 +563,10 @@
     0.1684334709830853
    ]
   },
+  "device": "Tesla T4",
   "bank_build_s": 0.0,
-  "infer_ms_per_img_cpu_excl_features": 47.97,
-  "feature_ms_per_img_cpu": 63.88,
+  "infer_ms_per_img_cpu_excl_features": 3.82,
+  "feature_ms_per_img_cpu": 5.14,
   "bank_bytes_float32": 3145728
  },
  {
@@ -568,8 +583,8 @@
    "scratch": 0.8675,
    "blotch": 0.8975
   },
-  "val_pixel_auroc": 0.9856009254677385,
-  "threshold": 3.124457597732544,
+  "val_pixel_auroc": 0.985600921350335,
+  "threshold": 3.1244592666625977,
   "at_threshold": {
    "tp": 36,
    "fn": 24,
@@ -586,9 +601,10 @@
     0.24873276277202777
    ]
   },
-  "bank_build_s": 0.0,
-  "infer_ms_per_img_cpu_excl_features": 44.32,
-  "feature_ms_per_img_cpu": 63.88,
+  "device": "Tesla T4",
+  "bank_build_s": 0.01,
+  "infer_ms_per_img_cpu_excl_features": 3.55,
+  "feature_ms_per_img_cpu": 5.14,
   "bank_bytes_float32": 3145728
  },
  {
@@ -605,8 +621,8 @@
    "scratch": 0.8875,
    "blotch": 0.9025
   },
-  "val_pixel_auroc": 0.9871409397896078,
-  "threshold": 3.056948184967041,
+  "val_pixel_auroc": 0.9871409566567639,
+  "threshold": 3.0569512844085693,
   "at_threshold": {
    "tp": 42,
    "fn": 18,
@@ -615,7 +631,7 @@
    "recall": 0.7,
    "recall_ci": [
     0.5679168661239382,
-    0.8115485545802773
+    0.8115485545802774
    ],
    "fpr": 0.1,
    "fpr_ci": [
@@ -623,9 +639,10 @@
     0.31698271401908235
    ]
   },
-  "bank_build_s": 0.0,
-  "infer_ms_per_img_cpu_excl_features": 46.23,
-  "feature_ms_per_img_cpu": 63.88,
+  "device": "Tesla T4",
+  "bank_build_s": 0.01,
+  "infer_ms_per_img_cpu_excl_features": 3.42,
+  "feature_ms_per_img_cpu": 5.14,
   "bank_bytes_float32": 3145728
  },
  {
@@ -642,8 +659,8 @@
    "scratch": 0.8425,
    "blotch": 0.895
   },
-  "val_pixel_auroc": 0.9870973303536277,
-  "threshold": 3.0183560848236084,
+  "val_pixel_auroc": 0.9870973133728879,
+  "threshold": 3.018355369567871,
   "at_threshold": {
    "tp": 38,
    "fn": 22,
@@ -660,9 +677,10 @@
     0.24873276277202777
    ]
   },
-  "bank_build_s": 0.01,
-  "infer_ms_per_img_cpu_excl_features": 45.96,
-  "feature_ms_per_img_cpu": 63.88,
+  "device": "Tesla T4",
+  "bank_build_s": 0.0,
+  "infer_ms_per_img_cpu_excl_features": 3.5,
+  "feature_ms_per_img_cpu": 5.14,
   "bank_bytes_float32": 3145728
  },
  {
@@ -679,8 +697,8 @@
    "scratch": 0.95,
    "blotch": 0.985
   },
-  "val_pixel_auroc": 0.9898592435516094,
-  "threshold": 2.864433526992798,
+  "val_pixel_auroc": 0.9898592032294514,
+  "threshold": 2.8644371032714844,
   "at_threshold": {
    "tp": 50,
    "fn": 10,
@@ -697,9 +715,10 @@
     0.1684334709830853
    ]
   },
-  "bank_build_s": 30.05,
-  "infer_ms_per_img_cpu_excl_features": 27.17,
-  "feature_ms_per_img_cpu": 63.88,
+  "device": "Tesla T4",
+  "bank_build_s": 0.71,
+  "infer_ms_per_img_cpu_excl_features": 3.33,
+  "feature_ms_per_img_cpu": 5.14,
   "bank_bytes_float32": 786432
  },
  {
@@ -716,8 +735,8 @@
    "scratch": 0.9725,
    "blotch": 0.985
   },
-  "val_pixel_auroc": 0.9888021673169165,
-  "threshold": 2.852708101272583,
+  "val_pixel_auroc": 0.9888021642785567,
+  "threshold": 2.852708339691162,
   "at_threshold": {
    "tp": 52,
    "fn": 8,
@@ -734,9 +753,10 @@
     0.24873276277202777
    ]
   },
-  "bank_build_s": 34.5,
-  "infer_ms_per_img_cpu_excl_features": 28.79,
-  "feature_ms_per_img_cpu": 63.88,
+  "device": "Tesla T4",
+  "bank_build_s": 0.71,
+  "infer_ms_per_img_cpu_excl_features": 3.54,
+  "feature_ms_per_img_cpu": 5.14,
   "bank_bytes_float32": 786432
  },
  {
@@ -753,8 +773,8 @@
    "scratch": 0.9675,
    "blotch": 0.98
   },
-  "val_pixel_auroc": 0.9885555904213872,
-  "threshold": 2.864238977432251,
+  "val_pixel_auroc": 0.9885556246810234,
+  "threshold": 2.864234685897827,
   "at_threshold": {
    "tp": 52,
    "fn": 8,
@@ -771,9 +791,10 @@
     0.24873276277202777
    ]
   },
-  "bank_build_s": 31.17,
-  "infer_ms_per_img_cpu_excl_features": 33.76,
-  "feature_ms_per_img_cpu": 63.88,
+  "device": "Tesla T4",
+  "bank_build_s": 0.71,
+  "infer_ms_per_img_cpu_excl_features": 3.34,
+  "feature_ms_per_img_cpu": 5.14,
   "bank_bytes_float32": 786432
  }
 ]

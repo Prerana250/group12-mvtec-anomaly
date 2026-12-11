@@ -1,21 +1,14 @@
 # Group 12: How many normal images does a memory-bank anomaly detector need?
 
-MVTec AD, cable + metal nut. Status at the progress report: data ready, both baselines and the
-budget sweep / ablations run on VALIDATION data (synthetic defects), test set untouched.
-Step 4 (GPU pilot on the RTX 3060) is still to do. Data findings: `DATA_NOTES.md`;
-report figures, tables and fact sheet: `report_figures/`.
+MVTec AD, cable + metal nut. Status: data ready; both baselines, the budget sweep and the
+ablations have been run on VALIDATION data (synthetic defects), first on a 2-core CPU for the
+progress report and again on a Tesla T4 GPU (11 Dec). The test set is untouched.
 
-## Setup
-
-```bash
-python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-# For the RTX 3060, install the CUDA build of PyTorch from https://pytorch.org first.
-```
-
-Download MVTec AD from https://www.mvtec.com/company/research/datasets/mvtec-ad (academic form),
-extract it, and keep it **outside** this repo (the license does not allow redistributing it).
-You only need the `cable/` and `metal_nut/` folders.
+- `results/`, `report_figures/`: current results (GPU rerun). Summary and CPU-vs-GPU check:
+  `report_figures/GPU_RESULTS.md`.
+- `archive/cpu_progress_report_2026-11-28/`: the CPU results, figures and fact sheet used in the
+  progress report, kept unchanged.
+- Data findings: `DATA_NOTES.md`.
 
 ## Week 1 checklist (run in order)
 
@@ -118,3 +111,4 @@ python scripts/04_pilot_timing.py --data-root PATH --category cable   # GPU timi
 GPU results match the committed CPU results up to floating-point noise (cuDNN and the coreset's
 distance updates round differently), so expect agreement to about 3 decimals, not bit-for-bit.
 Delete `cache/*_resnet18_desc.npz` first if you want features (and their timing) recomputed on the GPU.
+A completed T4 run of these steps is summarised in `report_figures/GPU_RESULTS.md`.
