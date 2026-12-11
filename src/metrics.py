@@ -82,3 +82,31 @@ def paired_bootstrap(labels, scores_a, scores_b, n=5000, seed=0):
         idx = np.concatenate([rng.choice(pos, len(pos)), rng.choice(neg, len(neg))])
         d.append(auroc(labels[idx], a[idx]) - auroc(labels[idx], b[idx]))
     return float(auroc(labels, a) - auroc(labels, b)), tuple(np.quantile(d, [0.025, 0.975]).tolist())
+
+
+def _strat_indices(labels, rng):
+    pos, neg = np.where(labels)[0], np.where(~labels)[0]
+    return np.concatenate([rng.choice(pos, len(pos)), rng.choice(neg, len(neg))])
+
+
+def bootstrap_seedavg(labels, runs_a, runs_b=None, n=5000, seed=0):
+    """Class-stratified bootstrap over images of the seed-averaged AUROC (runs_b=None) or of the
+    seed-averaged paired difference mean_s[AUROC(a_s) - AUROC(b_s)]. runs_a/runs_b: lists of score
+    arrays for seeds 0..k on the SAME images. Returns (point estimate, array of n resampled values)."""
+    labels = np.asarray(labels).astype(bool)
+    A = [np.asarray(a) for a in runs_a]
+    B = None if runs_b is None else [np.asarray(b) for b in runs_b]
+
+    def stat(idx):
+        y = labels[idx]
+        if B is None:
+            return float(np.mean([auroc(y, a[idx]) for a in A]))
+        return float(np.mean([auroc(y, a[idx]) - auroc(y, b[idx]) for a, b in zip(A, B)]))
+
+    point = stat(np.arange(len(labels)))
+    rng = np.random.default_rng(seed)
+    return point, np.array([stat(_strat_indices(labels, rng)) for _ in range(n)])
+
+
+def ci95(samples):
+    return [float(np.quantile(samples, 0.025)), float(np.quantile(samples, 0.975))]

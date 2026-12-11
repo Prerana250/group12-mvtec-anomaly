@@ -112,3 +112,21 @@ GPU results match the committed CPU results up to floating-point noise (cuDNN an
 distance updates round differently), so expect agreement to about 3 decimals, not bit-for-bit.
 Delete `cache/*_resnet18_desc.npz` first if you want features (and their timing) recomputed on the GPU.
 A completed T4 run of these steps is summarised in `report_figures/GPU_RESULTS.md`.
+
+## Final experiments (E9, E11, E12)
+
+Run them with `notebooks/group12_colab_final.ipynb` on a Colab T4 (about 20–30 min). Same setup as
+`notebooks/group12_colab_gpu.ipynb`. **Read `FREEZE.md` first:** it fixes every setting for the
+one-time test evaluation.
+
+| Step | Command | Output |
+|---|---|---|
+| E9 harder synthetic defects (validation) | `python scripts/13_hard_validation.py --weights W` | `results/e9_hard_validation.json` |
+| E11 brightness shift (validation) | `python scripts/14_brightness_shift.py --weights W` | `results/e11_brightness.json` |
+| **E12 test set, scored ONCE** | `python scripts/15_test_evaluation.py --data-root PATH --weights W` | `results/test/` |
+| Final figures and tables | `python scripts/16_final_figures.py` | `report_figures/final/` |
+
+Scripts 13–15 need the cache (05) and all 12 autoencoder checkpoints (07). Script 15 refuses to run
+if `results/test/test_results.json` exists, and records the git commit and the SHA-256 of `FREEZE.md`.
+The scripts were tested end to end on the fake dataset (`tests/make_fake_mvtec.py`), never on the
+real test images.
