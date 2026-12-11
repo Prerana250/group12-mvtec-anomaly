@@ -93,3 +93,28 @@ Needs the ResNet-18 ImageNet weights file `resnet18-f37072fd.pth`
 Synthetic validation defects (cut-paste, scratch, blotch) are pasted on the 20 dev normals
 only (`src/synth.py`); thresholds come from the 60 calibration normals (`src/metrics.py`).
 The PatchCore samplers are the unmodified reference code in `third_party/patchcore/` (Apache-2.0).
+
+## Running on a GPU (e.g. Google Colab)
+
+Scripts 06-12 pick the device automatically: they use the GPU when PyTorch can see one and
+fall back to the CPU otherwise. Force a choice with `--device cuda` / `--device cpu`
+(scripts 07, 08) or a trailing `cuda` / `cpu` argument (scripts 06, 10, 11, 12). Each line of
+output starts with `[device] GPU: ...` or `[device] CPU ...` so you can see what was used, and
+every result file records a `device` field.
+
+```bash
+nvidia-smi                                   # check a GPU is attached
+pip install -r requirements.txt
+wget -q https://download.pytorch.org/models/resnet18-f37072fd.pth
+python scripts/05_prepare_cache.py --data-root PATH
+python scripts/06_sanity_checks.py PATH
+for p in 20 100; do for c in cable metal_nut; do for s in 0 1 2; do
+  python scripts/07_train_ae.py --category $c --percent $p --seed $s; done; done; done
+python scripts/08_patchcore.py --weights resnet18-f37072fd.pth
+python scripts/09_report_figures.py
+python scripts/04_pilot_timing.py --data-root PATH --category cable   # GPU timing pilot
+```
+
+GPU results match the committed CPU results up to floating-point noise (cuDNN and the coreset's
+distance updates round differently), so expect agreement to about 3 decimals, not bit-for-bit.
+Delete `cache/*_resnet18_desc.npz` first if you want features (and their timing) recomputed on the GPU.

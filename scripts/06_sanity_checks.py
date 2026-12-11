@@ -18,11 +18,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.autoencoder import ConvAE  # noqa: E402
 from src.config import ROOT  # noqa: E402
 from src.data import MVTecPool  # noqa: E402
+from src.device import get_device  # noqa: E402
 from src.metrics import auroc, conformal_threshold  # noqa: E402
 
 
-def main(data_root: Path):
+def main(data_root: Path, device_name: str = "auto"):
     torch.set_num_threads(1)
+    dev = get_device(device_name)
     out = {}
 
     # 1. metric check
@@ -64,8 +66,8 @@ def main(data_root: Path):
 
     # 4. autoencoder: initial loss and tiny-batch overfit
     torch.manual_seed(0)
-    xb = torch.stack([MVTecPool(data_root, "metal_nut", "fit", normalize=False)[i]["image"] for i in range(4)])
-    m = ConvAE()
+    xb = torch.stack([MVTecPool(data_root, "metal_nut", "fit", normalize=False)[i]["image"] for i in range(4)]).to(dev)
+    m = ConvAE().to(dev)
     with torch.no_grad():
         init = float((m(xb) - xb).pow(2).mean())
     grey = float((xb - 0.5).pow(2).mean())
@@ -89,4 +91,4 @@ def main(data_root: Path):
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]))
+    main(Path(sys.argv[1]), sys.argv[2] if len(sys.argv) > 2 else "auto")

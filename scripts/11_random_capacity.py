@@ -8,8 +8,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.config import ROOT
 from src.data import load_split
 from src.metrics import auroc, conformal_threshold, rates_at
+from src.device import get_device
 from src.patchcore_lite import build_bank, score
 torch.set_num_threads(1)
+DEV = get_device(sys.argv[1] if len(sys.argv) > 1 else "auto")
 out = {}
 for cat in ["cable", "metal_nut"]:
     split = load_split(cat); f = np.load(ROOT / "cache" / f"{cat}_resnet18_desc.npz")
@@ -20,8 +22,8 @@ for cat in ["cable", "metal_nut"]:
     for cap in [2048, 8192, 32768]:
         for seed in range(3):
             P = f["normals"][[idx[p] for p in split["subsets"][str(seed)][k]]].reshape(-1, 384).astype(np.float32)
-            B = build_bank(P, cap, "random", seed)
-            s, _ = score(B, f["val"]); c, _ = score(B, D_cal)
+            B = build_bank(P, cap, "random", seed, DEV)
+            s, _ = score(B, f["val"], device=DEV); c, _ = score(B, D_cal, device=DEV)
             r = rates_at(y, s, conformal_threshold(c))
             out.setdefault(cat, {}).setdefault(str(cap), []).append({"seed": seed, "auroc": auroc(y, s), "recall": r["recall"], "fpr": r["fpr"]})
         v = [x["auroc"] for x in out[cat][str(cap)]]

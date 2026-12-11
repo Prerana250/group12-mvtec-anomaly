@@ -7,7 +7,8 @@ Then scores the synthetic validation set and the calibration pool with the chose
 The test set is never read.
 
 Usage:
-    python scripts/07_train_ae.py --category cable --percent 100 --seed 0
+    python scripts/07_train_ae.py --category cable --percent 100 --seed 0 [--device cuda]
+Uses the GPU automatically when one is available (--device auto).
 Writes results/ae/<category>_p<percent>_s<seed>.json and .npz (scores, maps).
 """
 import argparse
@@ -23,6 +24,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.autoencoder import ConvAE, count_params, score_maps  # noqa: E402
 from src.config import ROOT  # noqa: E402
 from src.data import load_split  # noqa: E402
+from src.device import add_device_arg, get_device, sync  # noqa: E402
 from src.metrics import auroc, conformal_threshold, pixel_auroc, rates_at  # noqa: E402
 
 CACHE = ROOT / "cache"
@@ -34,10 +36,11 @@ def to_tensor(a):  # N x H x W x 3 uint8 -> N x 3 x H x W float in [0,1]
 
 @torch.no_grad()
 def batched(model, x, bs=16):
+    dev = next(model.parameters()).device
     s, m = [], []
     for i in range(0, len(x), bs):
-        a, b = score_maps(model, x[i:i + bs])
-        s.append(a); m.append(b)
+        a, b = score_maps(model, x[i:i + bs].to(dev))
+        s.append(a.cpu()); m.append(b.cpu())
     return torch.cat(s).numpy(), torch.cat(m).numpy()
 
 
@@ -50,9 +53,11 @@ def main():
     ap.add_argument("--patience", type=int, default=15)
     ap.add_argument("--lr", type=float, default=1e-3)
     ap.add_argument("--batch-size", type=int, default=8)
-    ap.add_argument("--threads", type=int, default=2)
+    ap.add_argument("--threads", type=int, default=2, help="CPU threads (CPU runs only)")
+    add_device_arg(ap)
     args = ap.parse_args()
     torch.set_num_threads(args.threads)
+    device = get_device(args.device)
     torch.manual_seed(args.seed)
     np.random.seed(args.seed)
 
@@ -67,7 +72,8 @@ def main():
     val = np.load(CACHE / f"{args.category}_val.npz")
     X_val = to_tensor(val["images"])
 
-    model = ConvAE()
+    model = ConvAE().to(device)
+    # images stay on the CPU (small); each batch is moved to the device when used
     opt = torch.optim.Adam(model.parameters(), lr=args.lr)
     g = torch.Generator().manual_seed(args.seed)
     hist, best, best_state, bad = [], float("inf"), None, 0
@@ -77,7 +83,7 @@ def main():
         perm = torch.randperm(len(X_fit), generator=g)
         tot = 0.0
         for i in range(0, len(X_fit), args.batch_size):
-            xb = X_fit[perm[i:i + args.batch_size]]
+            xb = X_fit[perm[i:i + args.batch_size]].to(device, non_blocking=True)
             if len(xb) < 2:  # BatchNorm needs >1 sample
                 continue
             loss = (model(xb) - xb).pow(2).mean()
@@ -85,22 +91,25 @@ def main():
             tot += loss.item() * len(xb)
         model.eval()
         with torch.no_grad():
-            dev = float(np.mean([(model(X_dev[i:i + 10]) - X_dev[i:i + 10]).pow(2).mean().item()
+            dev = float(np.mean([(model(X_dev[i:i + 10].to(device)) - X_dev[i:i + 10].to(device)).pow(2).mean().item()
                                  for i in range(0, len(X_dev), 10)]))
         hist.append({"epoch": ep, "train_mse": tot / len(X_fit), "dev_mse": dev})
         if dev < best - 1e-7:
             best, bad = dev, 0
-            best_state = {k2: v.clone() for k2, v in model.state_dict().items()}
+            best_state = {k2: v.detach().cpu().clone() for k2, v in model.state_dict().items()}
             best_ep = ep
         else:
             bad += 1
         if bad >= args.patience:
             break
+    sync(device)
     train_time = time.time() - t0
     model.load_state_dict(best_state)
 
+    sync(device)
     t1 = time.time()
     s_val, m_val = batched(model, X_val)
+    sync(device)
     infer_ms = (time.time() - t1) / len(X_val) * 1000
     s_cal, _ = batched(model, X_cal)
     thr = conformal_threshold(s_cal, 0.05)
@@ -110,6 +119,7 @@ def main():
         "method": "autoencoder", "category": args.category, "percent": args.percent,
         "n_fit": len(fit_paths), "seed": args.seed, "params": count_params(model),
         "epochs_run": len(hist), "best_epoch": best_ep, "best_dev_mse": best,
+        "device": torch.cuda.get_device_name(device) if device.type == "cuda" else "cpu",
         "train_time_s": round(train_time, 1), "infer_ms_per_img_cpu": round(infer_ms, 2),
         "val_auroc": auroc(y, s_val),
         "val_auroc_by_type": {t: auroc(y[(types == t) | (types == "good")], s_val[(types == t) | (types == "good")])

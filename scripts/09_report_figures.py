@@ -69,8 +69,11 @@ def results_table(ae, pc, summary):
                          f"{a:.3f} ± {sa:.3f}", f"{p:.3f} ± {sp:.3f}", f"{rec:.2f} / {fpr:.2f}", len(runs),
                          "0 (frozen 11.7M)", f"{np.mean([r['bank_build_s'] for r in runs]):.0f} s bank",
                          f"{inf:.0f} ms"])
+    devs = sorted({r.get("device", "cpu") for runs in ae.values() for r in runs}
+                  | {r.get("device", "cpu") for runs in pc.values() for r in runs})
     hdr = ["Category", "Method / configuration", "Image AUROC (mean ± sd)", "Pixel AUROC",
-           "Recall / FPR at thr.", "Seeds", "Trainable params", "Train / fit time", "Inference / img (CPU)"]
+           "Recall / FPR at thr.", "Seeds", "Trainable params", "Train / fit time",
+           f"Inference / img ({', '.join(devs)})"]
     md = "| " + " | ".join(hdr) + " |\n|" + "---|" * len(hdr) + "\n"
     md += "\n".join("| " + " | ".join(str(c) for c in r) + " |" for r in rows) + "\n"
     (OUT / "table1_results.md").write_text(md)

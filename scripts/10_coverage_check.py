@@ -10,8 +10,10 @@ import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.config import ROOT
 from src.data import load_split
+from src.device import get_device
 from src.patchcore_lite import build_bank
 torch.set_num_threads(1)
+DEV = get_device(sys.argv[1] if len(sys.argv) > 1 else "auto")
 out, fig = {}, plt.figure(figsize=(10, 2.8))
 for ci, cat in enumerate(["cable", "metal_nut"]):
     split = load_split(cat); f = np.load(ROOT / "cache" / f"{cat}_resnet18_desc.npz")
@@ -21,8 +23,8 @@ for ci, cat in enumerate(["cable", "metal_nut"]):
     P = D.reshape(-1, 384)
     res = {}
     for rule in ["coreset", "random"]:
-        B = torch.from_numpy(build_bank(P, 2048, rule, 0))
-        gap = torch.cat([torch.cdist(torch.from_numpy(P[i:i + 8192]), B).min(1).values for i in range(0, len(P), 8192)]).numpy()
+        B = torch.from_numpy(build_bank(P, 2048, rule, 0, DEV)).to(DEV)
+        gap = torch.cat([torch.cdist(torch.from_numpy(P[i:i + 8192]).to(DEV), B).min(1).values.cpu() for i in range(0, len(P), 8192)]).numpy()
         g = gap.reshape(len(fit), 32, 32)
         res[rule] = {"mean": float(gap.mean()), "p99": float(np.quantile(gap, .99)), "max": float(gap.max()),
                      "per_image_max_mean": float(g.reshape(len(fit), -1).max(1).mean())}
