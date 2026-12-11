@@ -1,0 +1,1671 @@
+{
+ "factors": [
+  0.7,
+  0.85,
+  1.0,
+  1.15,
+  1.3
+ ],
+ "results": {
+  "cable": {
+   "PC-c100": {
+    "0.7": [
+     {
+      "seed": 0,
+      "auroc": 0.965,
+      "fixed": {
+       "fpr": 0.1,
+       "recall": 0.9
+      },
+      "recalibrated": {
+       "fpr": 0.1,
+       "recall": 0.9,
+       "threshold": 2.6220123767852783
+      }
+     },
+     {
+      "seed": 1,
+      "auroc": 0.9691666666666666,
+      "fixed": {
+       "fpr": 0.05,
+       "recall": 0.8666666666666667
+      },
+      "recalibrated": {
+       "fpr": 0.05,
+       "recall": 0.8166666666666667,
+       "threshold": 2.674685001373291
+      }
+     },
+     {
+      "seed": 2,
+      "auroc": 0.9675,
+      "fixed": {
+       "fpr": 0.1,
+       "recall": 0.8833333333333333
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.8166666666666667,
+       "threshold": 2.6641147136688232
+      }
+     }
+    ],
+    "0.85": [
+     {
+      "seed": 0,
+      "auroc": 0.9766666666666667,
+      "fixed": {
+       "fpr": 0.05,
+       "recall": 0.9333333333333333
+      },
+      "recalibrated": {
+       "fpr": 0.05,
+       "recall": 0.9333333333333333,
+       "threshold": 2.5848000049591064
+      }
+     },
+     {
+      "seed": 1,
+      "auroc": 0.9783333333333334,
+      "fixed": {
+       "fpr": 0.0,
+       "recall": 0.85
+      },
+      "recalibrated": {
+       "fpr": 0.1,
+       "recall": 0.9,
+       "threshold": 2.6024534702301025
+      }
+     },
+     {
+      "seed": 2,
+      "auroc": 0.9766666666666667,
+      "fixed": {
+       "fpr": 0.05,
+       "recall": 0.9
+      },
+      "recalibrated": {
+       "fpr": 0.05,
+       "recall": 0.8833333333333333,
+       "threshold": 2.611377000808716
+      }
+     }
+    ],
+    "1.0": [
+     {
+      "seed": 0,
+      "auroc": 0.985,
+      "fixed": {
+       "fpr": 0.05,
+       "recall": 0.95
+      },
+      "recalibrated": {
+       "fpr": 0.05,
+       "recall": 0.95,
+       "threshold": 2.591796875
+      }
+     },
+     {
+      "seed": 1,
+      "auroc": 0.9825,
+      "fixed": {
+       "fpr": 0.05,
+       "recall": 0.9
+      },
+      "recalibrated": {
+       "fpr": 0.05,
+       "recall": 0.9,
+       "threshold": 2.6406524181365967
+      }
+     },
+     {
+      "seed": 2,
+      "auroc": 0.9833333333333333,
+      "fixed": {
+       "fpr": 0.05,
+       "recall": 0.95
+      },
+      "recalibrated": {
+       "fpr": 0.05,
+       "recall": 0.95,
+       "threshold": 2.574819564819336
+      }
+     }
+    ],
+    "1.15": [
+     {
+      "seed": 0,
+      "auroc": 0.9858333333333333,
+      "fixed": {
+       "fpr": 0.1,
+       "recall": 0.9666666666666667
+      },
+      "recalibrated": {
+       "fpr": 0.1,
+       "recall": 0.95,
+       "threshold": 2.625894784927368
+      }
+     },
+     {
+      "seed": 1,
+      "auroc": 0.9791666666666666,
+      "fixed": {
+       "fpr": 0.05,
+       "recall": 0.9333333333333333
+      },
+      "recalibrated": {
+       "fpr": 0.05,
+       "recall": 0.9,
+       "threshold": 2.6678693294525146
+      }
+     },
+     {
+      "seed": 2,
+      "auroc": 0.9841666666666666,
+      "fixed": {
+       "fpr": 0.1,
+       "recall": 0.9666666666666667
+      },
+      "recalibrated": {
+       "fpr": 0.1,
+       "recall": 0.9333333333333333,
+       "threshold": 2.619338035583496
+      }
+     }
+    ],
+    "1.3": [
+     {
+      "seed": 0,
+      "auroc": 0.9825,
+      "fixed": {
+       "fpr": 0.15,
+       "recall": 0.9666666666666667
+      },
+      "recalibrated": {
+       "fpr": 0.05,
+       "recall": 0.9166666666666666,
+       "threshold": 2.7087724208831787
+      }
+     },
+     {
+      "seed": 1,
+      "auroc": 0.98,
+      "fixed": {
+       "fpr": 0.15,
+       "recall": 0.95
+      },
+      "recalibrated": {
+       "fpr": 0.05,
+       "recall": 0.9,
+       "threshold": 2.7072198390960693
+      }
+     },
+     {
+      "seed": 2,
+      "auroc": 0.9808333333333333,
+      "fixed": {
+       "fpr": 0.15,
+       "recall": 0.9666666666666667
+      },
+      "recalibrated": {
+       "fpr": 0.05,
+       "recall": 0.9166666666666666,
+       "threshold": 2.68386173248291
+      }
+     }
+    ]
+   },
+   "PC-c20": {
+    "0.7": [
+     {
+      "seed": 0,
+      "auroc": 0.9233333333333333,
+      "fixed": {
+       "fpr": 0.0,
+       "recall": 0.75
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.65,
+       "threshold": 2.8718435764312744
+      }
+     },
+     {
+      "seed": 1,
+      "auroc": 0.9508333333333333,
+      "fixed": {
+       "fpr": 0.0,
+       "recall": 0.7333333333333333
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.8,
+       "threshold": 2.7506988048553467
+      }
+     },
+     {
+      "seed": 2,
+      "auroc": 0.9275,
+      "fixed": {
+       "fpr": 0.05,
+       "recall": 0.8
+      },
+      "recalibrated": {
+       "fpr": 0.05,
+       "recall": 0.8,
+       "threshold": 2.7315673828125
+      }
+     }
+    ],
+    "0.85": [
+     {
+      "seed": 0,
+      "auroc": 0.9441666666666667,
+      "fixed": {
+       "fpr": 0.05,
+       "recall": 0.7666666666666667
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.75,
+       "threshold": 2.7932255268096924
+      }
+     },
+     {
+      "seed": 1,
+      "auroc": 0.9633333333333334,
+      "fixed": {
+       "fpr": 0.0,
+       "recall": 0.7333333333333333
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.8166666666666667,
+       "threshold": 2.755060911178589
+      }
+     },
+     {
+      "seed": 2,
+      "auroc": 0.945,
+      "fixed": {
+       "fpr": 0.0,
+       "recall": 0.8
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.7833333333333333,
+       "threshold": 2.7691125869750977
+      }
+     }
+    ],
+    "1.0": [
+     {
+      "seed": 0,
+      "auroc": 0.9408333333333333,
+      "fixed": {
+       "fpr": 0.05,
+       "recall": 0.7666666666666667
+      },
+      "recalibrated": {
+       "fpr": 0.05,
+       "recall": 0.7666666666666667,
+       "threshold": 2.7652194499969482
+      }
+     },
+     {
+      "seed": 1,
+      "auroc": 0.9608333333333333,
+      "fixed": {
+       "fpr": 0.0,
+       "recall": 0.7666666666666667
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.7666666666666667,
+       "threshold": 2.8020401000976562
+      }
+     },
+     {
+      "seed": 2,
+      "auroc": 0.9566666666666667,
+      "fixed": {
+       "fpr": 0.0,
+       "recall": 0.8
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.8,
+       "threshold": 2.733346939086914
+      }
+     }
+    ],
+    "1.15": [
+     {
+      "seed": 0,
+      "auroc": 0.9475,
+      "fixed": {
+       "fpr": 0.05,
+       "recall": 0.7666666666666667
+      },
+      "recalibrated": {
+       "fpr": 0.05,
+       "recall": 0.7666666666666667,
+       "threshold": 2.7919363975524902
+      }
+     },
+     {
+      "seed": 1,
+      "auroc": 0.9633333333333334,
+      "fixed": {
+       "fpr": 0.0,
+       "recall": 0.8
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.8,
+       "threshold": 2.830716371536255
+      }
+     },
+     {
+      "seed": 2,
+      "auroc": 0.9608333333333333,
+      "fixed": {
+       "fpr": 0.1,
+       "recall": 0.85
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.8166666666666667,
+       "threshold": 2.785953998565674
+      }
+     }
+    ],
+    "1.3": [
+     {
+      "seed": 0,
+      "auroc": 0.9416666666666667,
+      "fixed": {
+       "fpr": 0.1,
+       "recall": 0.85
+      },
+      "recalibrated": {
+       "fpr": 0.05,
+       "recall": 0.7666666666666667,
+       "threshold": 2.8318490982055664
+      }
+     },
+     {
+      "seed": 1,
+      "auroc": 0.97,
+      "fixed": {
+       "fpr": 0.05,
+       "recall": 0.8333333333333334
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.7833333333333333,
+       "threshold": 2.8859376907348633
+      }
+     },
+     {
+      "seed": 2,
+      "auroc": 0.9533333333333334,
+      "fixed": {
+       "fpr": 0.15,
+       "recall": 0.8666666666666667
+      },
+      "recalibrated": {
+       "fpr": 0.05,
+       "recall": 0.8,
+       "threshold": 2.8275935649871826
+      }
+     }
+    ]
+   },
+   "PC-r100": {
+    "0.7": [
+     {
+      "seed": 0,
+      "auroc": 0.83,
+      "fixed": {
+       "fpr": 0.0,
+       "recall": 0.48333333333333334
+      },
+      "recalibrated": {
+       "fpr": 0.1,
+       "recall": 0.6666666666666666,
+       "threshold": 3.0016543865203857
+      }
+     },
+     {
+      "seed": 1,
+      "auroc": 0.8575,
+      "fixed": {
+       "fpr": 0.1,
+       "recall": 0.5833333333333334
+      },
+      "recalibrated": {
+       "fpr": 0.1,
+       "recall": 0.5833333333333334,
+       "threshold": 3.050175428390503
+      }
+     },
+     {
+      "seed": 2,
+      "auroc": 0.87,
+      "fixed": {
+       "fpr": 0.0,
+       "recall": 0.5666666666666667
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.6,
+       "threshold": 2.971503973007202
+      }
+     }
+    ],
+    "0.85": [
+     {
+      "seed": 0,
+      "auroc": 0.8525,
+      "fixed": {
+       "fpr": 0.0,
+       "recall": 0.5166666666666667
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.65,
+       "threshold": 3.0356862545013428
+      }
+     },
+     {
+      "seed": 1,
+      "auroc": 0.8766666666666667,
+      "fixed": {
+       "fpr": 0.1,
+       "recall": 0.6333333333333333
+      },
+      "recalibrated": {
+       "fpr": 0.1,
+       "recall": 0.6666666666666666,
+       "threshold": 3.035280704498291
+      }
+     },
+     {
+      "seed": 2,
+      "auroc": 0.8758333333333334,
+      "fixed": {
+       "fpr": 0.0,
+       "recall": 0.6166666666666667
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.6166666666666667,
+       "threshold": 2.983867883682251
+      }
+     }
+    ],
+    "1.0": [
+     {
+      "seed": 0,
+      "auroc": 0.8566666666666667,
+      "fixed": {
+       "fpr": 0.05,
+       "recall": 0.6
+      },
+      "recalibrated": {
+       "fpr": 0.05,
+       "recall": 0.6,
+       "threshold": 3.1244592666625977
+      }
+     },
+     {
+      "seed": 1,
+      "auroc": 0.875,
+      "fixed": {
+       "fpr": 0.1,
+       "recall": 0.7
+      },
+      "recalibrated": {
+       "fpr": 0.1,
+       "recall": 0.7,
+       "threshold": 3.0569512844085693
+      }
+     },
+     {
+      "seed": 2,
+      "auroc": 0.8591666666666666,
+      "fixed": {
+       "fpr": 0.05,
+       "recall": 0.6333333333333333
+      },
+      "recalibrated": {
+       "fpr": 0.05,
+       "recall": 0.6333333333333333,
+       "threshold": 3.018355369567871
+      }
+     }
+    ],
+    "1.15": [
+     {
+      "seed": 0,
+      "auroc": 0.8558333333333333,
+      "fixed": {
+       "fpr": 0.0,
+       "recall": 0.6166666666666667
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.5833333333333334,
+       "threshold": 3.161749839782715
+      }
+     },
+     {
+      "seed": 1,
+      "auroc": 0.8633333333333333,
+      "fixed": {
+       "fpr": 0.2,
+       "recall": 0.7166666666666667
+      },
+      "recalibrated": {
+       "fpr": 0.1,
+       "recall": 0.7,
+       "threshold": 3.1228020191192627
+      }
+     },
+     {
+      "seed": 2,
+      "auroc": 0.8766666666666667,
+      "fixed": {
+       "fpr": 0.0,
+       "recall": 0.6833333333333333
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.6666666666666666,
+       "threshold": 3.0270891189575195
+      }
+     }
+    ],
+    "1.3": [
+     {
+      "seed": 0,
+      "auroc": 0.8425,
+      "fixed": {
+       "fpr": 0.1,
+       "recall": 0.6166666666666667
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.55,
+       "threshold": 3.2205934524536133
+      }
+     },
+     {
+      "seed": 1,
+      "auroc": 0.855,
+      "fixed": {
+       "fpr": 0.2,
+       "recall": 0.7166666666666667
+      },
+      "recalibrated": {
+       "fpr": 0.1,
+       "recall": 0.6166666666666667,
+       "threshold": 3.1940395832061768
+      }
+     },
+     {
+      "seed": 2,
+      "auroc": 0.8633333333333333,
+      "fixed": {
+       "fpr": 0.0,
+       "recall": 0.6666666666666666
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.6666666666666666,
+       "threshold": 3.0356359481811523
+      }
+     }
+    ]
+   },
+   "AE-100": {
+    "0.7": [
+     {
+      "seed": 0,
+      "auroc": 0.6258333333333334,
+      "fixed": {
+       "fpr": 0.0,
+       "recall": 0.0
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.016666666666666666,
+       "threshold": 0.00304040452465415
+      }
+     },
+     {
+      "seed": 1,
+      "auroc": 0.6391666666666667,
+      "fixed": {
+       "fpr": 0.0,
+       "recall": 0.0
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.016666666666666666,
+       "threshold": 0.003138129133731127
+      }
+     },
+     {
+      "seed": 2,
+      "auroc": 0.6258333333333334,
+      "fixed": {
+       "fpr": 0.0,
+       "recall": 0.0
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.016666666666666666,
+       "threshold": 0.003285116283223033
+      }
+     }
+    ],
+    "0.85": [
+     {
+      "seed": 0,
+      "auroc": 0.6316666666666667,
+      "fixed": {
+       "fpr": 0.0,
+       "recall": 0.0
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.0,
+       "threshold": 0.004239603877067566
+      }
+     },
+     {
+      "seed": 1,
+      "auroc": 0.6375,
+      "fixed": {
+       "fpr": 0.0,
+       "recall": 0.0
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.0,
+       "threshold": 0.00445007486268878
+      }
+     },
+     {
+      "seed": 2,
+      "auroc": 0.6433333333333333,
+      "fixed": {
+       "fpr": 0.0,
+       "recall": 0.0
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.03333333333333333,
+       "threshold": 0.004323769360780716
+      }
+     }
+    ],
+    "1.0": [
+     {
+      "seed": 0,
+      "auroc": 0.6508333333333334,
+      "fixed": {
+       "fpr": 0.0,
+       "recall": 0.0
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.0,
+       "threshold": 0.005506865214556456
+      }
+     },
+     {
+      "seed": 1,
+      "auroc": 0.6433333333333333,
+      "fixed": {
+       "fpr": 0.0,
+       "recall": 0.0
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.0,
+       "threshold": 0.005822712555527687
+      }
+     },
+     {
+      "seed": 2,
+      "auroc": 0.6375,
+      "fixed": {
+       "fpr": 0.0,
+       "recall": 0.03333333333333333
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.03333333333333333,
+       "threshold": 0.005625325255095959
+      }
+     }
+    ],
+    "1.15": [
+     {
+      "seed": 0,
+      "auroc": 0.6358333333333334,
+      "fixed": {
+       "fpr": 0.05,
+       "recall": 0.11666666666666667
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.016666666666666666,
+       "threshold": 0.006555733270943165
+      }
+     },
+     {
+      "seed": 1,
+      "auroc": 0.6291666666666667,
+      "fixed": {
+       "fpr": 0.05,
+       "recall": 0.08333333333333333
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.016666666666666666,
+       "threshold": 0.006765400059521198
+      }
+     },
+     {
+      "seed": 2,
+      "auroc": 0.6325,
+      "fixed": {
+       "fpr": 0.05,
+       "recall": 0.25
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.03333333333333333,
+       "threshold": 0.006790281273424625
+      }
+     }
+    ],
+    "1.3": [
+     {
+      "seed": 0,
+      "auroc": 0.6341666666666667,
+      "fixed": {
+       "fpr": 0.55,
+       "recall": 0.65
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.016666666666666666,
+       "threshold": 0.007680388633161783
+      }
+     },
+     {
+      "seed": 1,
+      "auroc": 0.6258333333333334,
+      "fixed": {
+       "fpr": 0.5,
+       "recall": 0.5666666666666667
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.03333333333333333,
+       "threshold": 0.007756839040666819
+      }
+     },
+     {
+      "seed": 2,
+      "auroc": 0.6275,
+      "fixed": {
+       "fpr": 0.75,
+       "recall": 0.8166666666666667
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.03333333333333333,
+       "threshold": 0.008260510861873627
+      }
+     }
+    ]
+   }
+  },
+  "metal_nut": {
+   "PC-c100": {
+    "0.7": [
+     {
+      "seed": 0,
+      "auroc": 0.9966666666666667,
+      "fixed": {
+       "fpr": 0.05,
+       "recall": 0.9666666666666667
+      },
+      "recalibrated": {
+       "fpr": 0.05,
+       "recall": 0.9666666666666667,
+       "threshold": 2.2027552127838135
+      }
+     },
+     {
+      "seed": 1,
+      "auroc": 0.9983333333333333,
+      "fixed": {
+       "fpr": 0.05,
+       "recall": 0.9833333333333333
+      },
+      "recalibrated": {
+       "fpr": 0.1,
+       "recall": 0.9833333333333333,
+       "threshold": 2.1453418731689453
+      }
+     },
+     {
+      "seed": 2,
+      "auroc": 0.9966666666666667,
+      "fixed": {
+       "fpr": 0.1,
+       "recall": 0.9833333333333333
+      },
+      "recalibrated": {
+       "fpr": 0.1,
+       "recall": 0.9666666666666667,
+       "threshold": 2.193753242492676
+      }
+     }
+    ],
+    "0.85": [
+     {
+      "seed": 0,
+      "auroc": 0.9966666666666667,
+      "fixed": {
+       "fpr": 0.0,
+       "recall": 0.9666666666666667
+      },
+      "recalibrated": {
+       "fpr": 0.1,
+       "recall": 0.9666666666666667,
+       "threshold": 2.211732864379883
+      }
+     },
+     {
+      "seed": 1,
+      "auroc": 0.9983333333333333,
+      "fixed": {
+       "fpr": 0.05,
+       "recall": 0.9833333333333333
+      },
+      "recalibrated": {
+       "fpr": 0.1,
+       "recall": 0.9833333333333333,
+       "threshold": 2.1438210010528564
+      }
+     },
+     {
+      "seed": 2,
+      "auroc": 0.9966666666666667,
+      "fixed": {
+       "fpr": 0.1,
+       "recall": 0.9833333333333333
+      },
+      "recalibrated": {
+       "fpr": 0.1,
+       "recall": 0.9833333333333333,
+       "threshold": 2.1735143661499023
+      }
+     }
+    ],
+    "1.0": [
+     {
+      "seed": 0,
+      "auroc": 0.9966666666666667,
+      "fixed": {
+       "fpr": 0.0,
+       "recall": 0.9666666666666667
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.9666666666666667,
+       "threshold": 2.2533771991729736
+      }
+     },
+     {
+      "seed": 1,
+      "auroc": 0.9966666666666667,
+      "fixed": {
+       "fpr": 0.0,
+       "recall": 0.9833333333333333
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.9833333333333333,
+       "threshold": 2.192403793334961
+      }
+     },
+     {
+      "seed": 2,
+      "auroc": 0.9966666666666667,
+      "fixed": {
+       "fpr": 0.1,
+       "recall": 0.9833333333333333
+      },
+      "recalibrated": {
+       "fpr": 0.1,
+       "recall": 0.9833333333333333,
+       "threshold": 2.17988920211792
+      }
+     }
+    ],
+    "1.15": [
+     {
+      "seed": 0,
+      "auroc": 0.9966666666666667,
+      "fixed": {
+       "fpr": 0.0,
+       "recall": 0.9666666666666667
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.9666666666666667,
+       "threshold": 2.26719069480896
+      }
+     },
+     {
+      "seed": 1,
+      "auroc": 0.9975,
+      "fixed": {
+       "fpr": 0.0,
+       "recall": 0.9833333333333333
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.9833333333333333,
+       "threshold": 2.2240982055664062
+      }
+     },
+     {
+      "seed": 2,
+      "auroc": 0.9966666666666667,
+      "fixed": {
+       "fpr": 0.1,
+       "recall": 0.9833333333333333
+      },
+      "recalibrated": {
+       "fpr": 0.1,
+       "recall": 0.9833333333333333,
+       "threshold": 2.2065179347991943
+      }
+     }
+    ],
+    "1.3": [
+     {
+      "seed": 0,
+      "auroc": 0.9983333333333333,
+      "fixed": {
+       "fpr": 0.05,
+       "recall": 0.9833333333333333
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.9833333333333333,
+       "threshold": 2.261277198791504
+      }
+     },
+     {
+      "seed": 1,
+      "auroc": 0.9966666666666667,
+      "fixed": {
+       "fpr": 0.1,
+       "recall": 0.9833333333333333
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.9833333333333333,
+       "threshold": 2.2801568508148193
+      }
+     },
+     {
+      "seed": 2,
+      "auroc": 0.9925,
+      "fixed": {
+       "fpr": 0.1,
+       "recall": 0.9833333333333333
+      },
+      "recalibrated": {
+       "fpr": 0.1,
+       "recall": 0.9833333333333333,
+       "threshold": 2.2649505138397217
+      }
+     }
+    ]
+   },
+   "PC-c20": {
+    "0.7": [
+     {
+      "seed": 0,
+      "auroc": 0.9808333333333333,
+      "fixed": {
+       "fpr": 0.0,
+       "recall": 0.95
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.95,
+       "threshold": 2.3276026248931885
+      }
+     },
+     {
+      "seed": 1,
+      "auroc": 0.9925,
+      "fixed": {
+       "fpr": 0.0,
+       "recall": 0.95
+      },
+      "recalibrated": {
+       "fpr": 0.05,
+       "recall": 0.9833333333333333,
+       "threshold": 2.2688281536102295
+      }
+     },
+     {
+      "seed": 2,
+      "auroc": 0.99,
+      "fixed": {
+       "fpr": 0.1,
+       "recall": 0.9666666666666667
+      },
+      "recalibrated": {
+       "fpr": 0.1,
+       "recall": 0.9666666666666667,
+       "threshold": 2.2669646739959717
+      }
+     }
+    ],
+    "0.85": [
+     {
+      "seed": 0,
+      "auroc": 0.98,
+      "fixed": {
+       "fpr": 0.0,
+       "recall": 0.95
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.95,
+       "threshold": 2.335418462753296
+      }
+     },
+     {
+      "seed": 1,
+      "auroc": 0.9958333333333333,
+      "fixed": {
+       "fpr": 0.0,
+       "recall": 0.95
+      },
+      "recalibrated": {
+       "fpr": 0.05,
+       "recall": 0.9833333333333333,
+       "threshold": 2.2571985721588135
+      }
+     },
+     {
+      "seed": 2,
+      "auroc": 0.9891666666666666,
+      "fixed": {
+       "fpr": 0.1,
+       "recall": 0.9666666666666667
+      },
+      "recalibrated": {
+       "fpr": 0.1,
+       "recall": 0.9666666666666667,
+       "threshold": 2.251617670059204
+      }
+     }
+    ],
+    "1.0": [
+     {
+      "seed": 0,
+      "auroc": 0.9791666666666666,
+      "fixed": {
+       "fpr": 0.0,
+       "recall": 0.9333333333333333
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.9333333333333333,
+       "threshold": 2.3693153858184814
+      }
+     },
+     {
+      "seed": 1,
+      "auroc": 0.9916666666666667,
+      "fixed": {
+       "fpr": 0.0,
+       "recall": 0.9666666666666667
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.9666666666666667,
+       "threshold": 2.3422300815582275
+      }
+     },
+     {
+      "seed": 2,
+      "auroc": 0.9908333333333333,
+      "fixed": {
+       "fpr": 0.1,
+       "recall": 0.9666666666666667
+      },
+      "recalibrated": {
+       "fpr": 0.1,
+       "recall": 0.9666666666666667,
+       "threshold": 2.2341740131378174
+      }
+     }
+    ],
+    "1.15": [
+     {
+      "seed": 0,
+      "auroc": 0.9841666666666666,
+      "fixed": {
+       "fpr": 0.05,
+       "recall": 0.9333333333333333
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.9333333333333333,
+       "threshold": 2.390927314758301
+      }
+     },
+     {
+      "seed": 1,
+      "auroc": 0.995,
+      "fixed": {
+       "fpr": 0.0,
+       "recall": 0.9666666666666667
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.9666666666666667,
+       "threshold": 2.3744702339172363
+      }
+     },
+     {
+      "seed": 2,
+      "auroc": 0.9925,
+      "fixed": {
+       "fpr": 0.1,
+       "recall": 0.9666666666666667
+      },
+      "recalibrated": {
+       "fpr": 0.1,
+       "recall": 0.9666666666666667,
+       "threshold": 2.272939920425415
+      }
+     }
+    ],
+    "1.3": [
+     {
+      "seed": 0,
+      "auroc": 0.9833333333333333,
+      "fixed": {
+       "fpr": 0.05,
+       "recall": 0.9333333333333333
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.9333333333333333,
+       "threshold": 2.3870456218719482
+      }
+     },
+     {
+      "seed": 1,
+      "auroc": 0.995,
+      "fixed": {
+       "fpr": 0.0,
+       "recall": 0.9833333333333333
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.9833333333333333,
+       "threshold": 2.3653407096862793
+      }
+     },
+     {
+      "seed": 2,
+      "auroc": 0.9941666666666666,
+      "fixed": {
+       "fpr": 0.15,
+       "recall": 0.9666666666666667
+      },
+      "recalibrated": {
+       "fpr": 0.1,
+       "recall": 0.9666666666666667,
+       "threshold": 2.3078970909118652
+      }
+     }
+    ]
+   },
+   "PC-r100": {
+    "0.7": [
+     {
+      "seed": 0,
+      "auroc": 0.98,
+      "fixed": {
+       "fpr": 0.0,
+       "recall": 0.9
+      },
+      "recalibrated": {
+       "fpr": 0.05,
+       "recall": 0.95,
+       "threshold": 2.51314640045166
+      }
+     },
+     {
+      "seed": 1,
+      "auroc": 0.9875,
+      "fixed": {
+       "fpr": 0.05,
+       "recall": 0.95
+      },
+      "recalibrated": {
+       "fpr": 0.05,
+       "recall": 0.95,
+       "threshold": 2.5137147903442383
+      }
+     },
+     {
+      "seed": 2,
+      "auroc": 0.9725,
+      "fixed": {
+       "fpr": 0.05,
+       "recall": 0.9166666666666666
+      },
+      "recalibrated": {
+       "fpr": 0.05,
+       "recall": 0.9166666666666666,
+       "threshold": 2.601168394088745
+      }
+     }
+    ],
+    "0.85": [
+     {
+      "seed": 0,
+      "auroc": 0.985,
+      "fixed": {
+       "fpr": 0.0,
+       "recall": 0.9166666666666666
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.9333333333333333,
+       "threshold": 2.5280814170837402
+      }
+     },
+     {
+      "seed": 1,
+      "auroc": 0.985,
+      "fixed": {
+       "fpr": 0.05,
+       "recall": 0.9333333333333333
+      },
+      "recalibrated": {
+       "fpr": 0.05,
+       "recall": 0.95,
+       "threshold": 2.5214180946350098
+      }
+     },
+     {
+      "seed": 2,
+      "auroc": 0.9741666666666666,
+      "fixed": {
+       "fpr": 0.05,
+       "recall": 0.9166666666666666
+      },
+      "recalibrated": {
+       "fpr": 0.1,
+       "recall": 0.9166666666666666,
+       "threshold": 2.573550224304199
+      }
+     }
+    ],
+    "1.0": [
+     {
+      "seed": 0,
+      "auroc": 0.9841666666666666,
+      "fixed": {
+       "fpr": 0.0,
+       "recall": 0.9333333333333333
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.9333333333333333,
+       "threshold": 2.6034603118896484
+      }
+     },
+     {
+      "seed": 1,
+      "auroc": 0.9916666666666667,
+      "fixed": {
+       "fpr": 0.0,
+       "recall": 0.9333333333333333
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.9333333333333333,
+       "threshold": 2.554595708847046
+      }
+     },
+     {
+      "seed": 2,
+      "auroc": 0.9683333333333334,
+      "fixed": {
+       "fpr": 0.05,
+       "recall": 0.9166666666666666
+      },
+      "recalibrated": {
+       "fpr": 0.05,
+       "recall": 0.9166666666666666,
+       "threshold": 2.6320815086364746
+      }
+     }
+    ],
+    "1.15": [
+     {
+      "seed": 0,
+      "auroc": 0.9841666666666666,
+      "fixed": {
+       "fpr": 0.05,
+       "recall": 0.95
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.95,
+       "threshold": 2.6205384731292725
+      }
+     },
+     {
+      "seed": 1,
+      "auroc": 0.9916666666666667,
+      "fixed": {
+       "fpr": 0.05,
+       "recall": 0.9333333333333333
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.9166666666666666,
+       "threshold": 2.600398302078247
+      }
+     },
+     {
+      "seed": 2,
+      "auroc": 0.9658333333333333,
+      "fixed": {
+       "fpr": 0.1,
+       "recall": 0.9166666666666666
+      },
+      "recalibrated": {
+       "fpr": 0.05,
+       "recall": 0.9166666666666666,
+       "threshold": 2.6657767295837402
+      }
+     }
+    ],
+    "1.3": [
+     {
+      "seed": 0,
+      "auroc": 0.9833333333333333,
+      "fixed": {
+       "fpr": 0.05,
+       "recall": 0.95
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.8833333333333333,
+       "threshold": 2.650092363357544
+      }
+     },
+     {
+      "seed": 1,
+      "auroc": 0.9833333333333333,
+      "fixed": {
+       "fpr": 0.05,
+       "recall": 0.95
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.9,
+       "threshold": 2.629807233810425
+      }
+     },
+     {
+      "seed": 2,
+      "auroc": 0.9633333333333334,
+      "fixed": {
+       "fpr": 0.15,
+       "recall": 0.9
+      },
+      "recalibrated": {
+       "fpr": 0.15,
+       "recall": 0.9,
+       "threshold": 2.6775918006896973
+      }
+     }
+    ]
+   },
+   "AE-100": {
+    "0.7": [
+     {
+      "seed": 0,
+      "auroc": 0.7175,
+      "fixed": {
+       "fpr": 0.15,
+       "recall": 0.3
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.016666666666666666,
+       "threshold": 0.0034823562018573284
+      }
+     },
+     {
+      "seed": 1,
+      "auroc": 0.7358333333333333,
+      "fixed": {
+       "fpr": 0.15,
+       "recall": 0.43333333333333335
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.03333333333333333,
+       "threshold": 0.002866567112505436
+      }
+     },
+     {
+      "seed": 2,
+      "auroc": 0.7408333333333333,
+      "fixed": {
+       "fpr": 0.2,
+       "recall": 0.5333333333333333
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.06666666666666667,
+       "threshold": 0.002453551394864917
+      }
+     }
+    ],
+    "0.85": [
+     {
+      "seed": 0,
+      "auroc": 0.8225,
+      "fixed": {
+       "fpr": 0.0,
+       "recall": 0.18333333333333332
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.35,
+       "threshold": 0.0015839056577533484
+      }
+     },
+     {
+      "seed": 1,
+      "auroc": 0.8533333333333334,
+      "fixed": {
+       "fpr": 0.0,
+       "recall": 0.21666666666666667
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.38333333333333336,
+       "threshold": 0.0013998867943882942
+      }
+     },
+     {
+      "seed": 2,
+      "auroc": 0.845,
+      "fixed": {
+       "fpr": 0.0,
+       "recall": 0.21666666666666667
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.4,
+       "threshold": 0.0013715935638174415
+      }
+     }
+    ],
+    "1.0": [
+     {
+      "seed": 0,
+      "auroc": 0.805,
+      "fixed": {
+       "fpr": 0.0,
+       "recall": 0.31666666666666665
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.31666666666666665,
+       "threshold": 0.001929313177242875
+      }
+     },
+     {
+      "seed": 1,
+      "auroc": 0.8208333333333333,
+      "fixed": {
+       "fpr": 0.0,
+       "recall": 0.38333333333333336
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.38333333333333336,
+       "threshold": 0.0016288659535348415
+      }
+     },
+     {
+      "seed": 2,
+      "auroc": 0.8233333333333334,
+      "fixed": {
+       "fpr": 0.0,
+       "recall": 0.38333333333333336
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.38333333333333336,
+       "threshold": 0.0015991447726264596
+      }
+     }
+    ],
+    "1.15": [
+     {
+      "seed": 0,
+      "auroc": 0.7625,
+      "fixed": {
+       "fpr": 0.6,
+       "recall": 0.85
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.25,
+       "threshold": 0.003081145929172635
+      }
+     },
+     {
+      "seed": 1,
+      "auroc": 0.7925,
+      "fixed": {
+       "fpr": 0.55,
+       "recall": 0.8333333333333334
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.31666666666666665,
+       "threshold": 0.0025047017261385918
+      }
+     },
+     {
+      "seed": 2,
+      "auroc": 0.8,
+      "fixed": {
+       "fpr": 0.55,
+       "recall": 0.8
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.31666666666666665,
+       "threshold": 0.0024557800497859716
+      }
+     }
+    ],
+    "1.3": [
+     {
+      "seed": 0,
+      "auroc": 0.6875,
+      "fixed": {
+       "fpr": 1.0,
+       "recall": 1.0
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.13333333333333333,
+       "threshold": 0.0071911863051354885
+      }
+     },
+     {
+      "seed": 1,
+      "auroc": 0.7283333333333334,
+      "fixed": {
+       "fpr": 1.0,
+       "recall": 1.0
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.16666666666666666,
+       "threshold": 0.004763029515743256
+      }
+     },
+     {
+      "seed": 2,
+      "auroc": 0.7333333333333333,
+      "fixed": {
+       "fpr": 1.0,
+       "recall": 1.0
+      },
+      "recalibrated": {
+       "fpr": 0.0,
+       "recall": 0.15,
+       "threshold": 0.005045037716627121
+      }
+     }
+    ]
+   }
+  }
+ }
+}
