@@ -130,3 +130,22 @@ Scripts 13–15 need the cache (05) and all 12 autoencoder checkpoints (07). Scr
 if `results/test/test_results.json` exists, and records the git commit and the SHA-256 of `FREEZE.md`.
 The scripts were tested end to end on the fake dataset (`tests/make_fake_mvtec.py`), never on the
 real test images.
+
+## Reproduction run and raw scores
+
+The frozen E12 run (`results/test/`) archived metrics, not raw scores or checkpoints. A separate
+**reproduction run** regenerates them without touching the frozen results:
+`notebooks/group12_colab_reproduce.ipynb` (Colab T4, about 15 min).
+
+- `scripts/07_train_ae.py --out-dir results/reproduction/ae`: retrains the 12 autoencoder checkpoints.
+- `scripts/15_test_evaluation.py --reproduction --out-dir results/reproduction/test --ae-dir results/reproduction/ae`:
+  rescoring into a separate folder; refuses to write to `results/test/`. Writes **scores-only CSVs**
+  (`scores/scores_{test,calib,val}_<category>.csv`: one row per image, one column per run; no images).
+- `scripts/18_verify_reproduction.py`: recomputes every test/validation AUROC, conformal threshold,
+  recall/FPR and bootstrap interval from those CSVs alone and compares them with the frozen results
+  (`verification.md`).
+
+PatchCore is deterministic and should match the frozen numbers exactly; the autoencoder is retrained
+(GPU training is not bit-reproducible), so small differences are expected. The checkpoints (`*.pt`,
+about 90 MB) are attached to a GitHub Release rather than committed. Image-containing `.npz` files
+stay local (MVTec license).

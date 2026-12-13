@@ -48,8 +48,8 @@ def pc_score(bank, desc, device):
     return score(bank, desc, device=device)
 
 
-def ae_checkpoint(cat, pct, seed, device):
-    p = ROOT / "results" / "ae" / f"{cat}_p{pct}_s{seed}.pt"
+def ae_checkpoint(cat, pct, seed, device, ckpt_dir=None):
+    p = Path(ckpt_dir or ROOT / "results" / "ae") / f"{cat}_p{pct}_s{seed}.pt"
     if not p.exists():
         raise SystemExit(f"missing {p}: run scripts/07_train_ae.py first (the notebook does)")
     m = ConvAE()

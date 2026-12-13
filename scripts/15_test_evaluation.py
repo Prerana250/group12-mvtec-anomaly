@@ -35,7 +35,7 @@ from src.io_utils import read_csv  # noqa: E402
 from src.metrics import auroc, bootstrap_seedavg, ci95, conformal_threshold, pixel_auroc, rates_at  # noqa: E402
 from src.patchcore_lite import descriptors, load_backbone  # noqa: E402
 
-OUT = ROOT / "results" / "test"
+FROZEN_OUT = ROOT / "results" / "test"
 N_BOOT = 5000
 
 
@@ -52,6 +52,19 @@ def load_test(data_root, cat):
             masks.append(np.zeros((IMAGE_SIZE, IMAGE_SIZE), np.uint8))
     return (np.stack(imgs), np.stack(masks), np.array([int(r["label"]) for r in rows]),
             np.array([r["defect_type"] for r in rows]), [r["path"] for r in rows])
+
+
+def write_scores_csv(path, cols):
+    """Scores-only table: one row per image, one column per run. Safe to commit (no images)."""
+    import csv
+    path.parent.mkdir(parents=True, exist_ok=True)
+    keys = list(cols)
+    n = len(cols[keys[0]])
+    with open(path, "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(keys)
+        for i in range(n):
+            w.writerow([f"{cols[k][i]:.9g}" if isinstance(cols[k][i], (float, np.floating)) else cols[k][i] for k in keys])
 
 
 def run_metrics(y, types, masks, s, maps, s_cal):
@@ -76,8 +89,17 @@ def main():
     ap.add_argument("--weights", required=True, type=Path)
     ap.add_argument("--quick", action="store_true", help="code test only: 1 seed, 2 configs, 200 resamples")
     ap.add_argument("--force", action="store_true", help="overwrite an existing test run (do NOT use for real results)")
+    ap.add_argument("--reproduction", action="store_true",
+                    help="re-check run: writes to --out-dir (not results/test), frozen results untouched")
+    ap.add_argument("--out-dir", type=Path, default=FROZEN_OUT)
+    ap.add_argument("--ae-dir", type=Path, default=ROOT / "results" / "ae", help="autoencoder checkpoints to score")
     add_device_arg(ap)
     args = ap.parse_args()
+    OUT = args.out_dir.resolve()
+    if args.reproduction and OUT == FROZEN_OUT.resolve():
+        raise SystemExit("--reproduction must write somewhere other than results/test (e.g. results/reproduction/test)")
+    if not args.reproduction and OUT != FROZEN_OUT.resolve():
+        raise SystemExit("--out-dir is only for --reproduction runs")
     final = OUT / "test_results.json"
     if final.exists() and not args.force:
         raise SystemExit(f"{final} exists: the test set has already been scored once. Not running again.")
@@ -92,7 +114,9 @@ def main():
     meta = {"run_started": time.strftime("%Y-%m-%d %H:%M:%S"), "git_commit": commit or "unknown",
             "freeze_sha256": hashlib.sha256((ROOT / "FREEZE.md").read_bytes()).hexdigest(),
             "device": torch.cuda.get_device_name(device) if device.type == "cuda" else "cpu",
-            "quick_mode": args.quick, "bootstrap_resamples": n_boot, "threshold_alpha": 0.05}
+            "quick_mode": args.quick, "bootstrap_resamples": n_boot, "threshold_alpha": 0.05,
+            "mode": "reproduction (re-check; does not replace the frozen E12 results)" if args.reproduction else "frozen E12",
+            "ae_checkpoints": str(args.ae_dir)}
     print("[test] FREEZE.md sha256", meta["freeze_sha256"][:16], "| commit", meta["git_commit"][:10], flush=True)
 
     backbone = load_backbone(args.weights, device)
@@ -107,9 +131,19 @@ def main():
         D_test = descriptors(backbone, X)
         D_cal = D_norm[[idx[p] for p in split["pools"]["calib"]]]
         keep = {"labels": y, "types": types, "paths": np.array(paths)}
+        # scores-only exports (no images): test, calibration and validation scores for every run
+        val = np.load(CACHE / f"{cat}_val.npz")
+        D_val = descriptors(backbone, val["images"])
+        ex_test = {"path": paths, "label": y.tolist(), "defect_type": types.tolist()}
+        ex_cal = {"path": split["pools"]["calib"]}
+        ex_val = {"val_index": list(range(len(val["labels"]))), "source": val["source"].tolist(),
+                  "label": val["labels"].tolist(), "type": val["types"].tolist()}
         for name, rule, cap, pct, s, bank in iter_pc_runs(D_norm, idx, split, device, configs, seeds):
             st, mt = pc_score(bank, D_test, device)
-            r = run_metrics(y, types, M, st, mt, pc_score(bank, D_cal, device)[0])
+            sc = pc_score(bank, D_cal, device)[0]
+            r = run_metrics(y, types, M, st, mt, sc)
+            ex_test[f"{name}_s{s}"], ex_cal[f"{name}_s{s}"] = st, sc
+            ex_val[f"{name}_s{s}"] = pc_score(bank, D_val, device)[0]
             per_run.setdefault(cat, {}).setdefault(name, []).append({"seed": s, **r})
             scores.setdefault(cat, {}).setdefault(name, []).append(st)
             keep[f"{name}_s{s}"] = st
@@ -120,9 +154,12 @@ def main():
         for pct in ([20, 100] if not args.quick else [100]):
             name = f"AE-{pct}"
             for s in seeds:
-                m = ae_checkpoint(cat, pct, s, device)
+                m = ae_checkpoint(cat, pct, s, device, args.ae_dir)
                 st, mt = ae_score(m, X, device)
-                r = run_metrics(y, types, M, st, mt, ae_score(m, cal, device)[0])
+                sc = ae_score(m, cal, device)[0]
+                r = run_metrics(y, types, M, st, mt, sc)
+                ex_test[f"{name}_s{s}"], ex_cal[f"{name}_s{s}"] = st, sc
+                ex_val[f"{name}_s{s}"] = ae_score(m, val["images"], device)[0]
                 per_run.setdefault(cat, {}).setdefault(name, []).append({"seed": s, **r})
                 scores.setdefault(cat, {}).setdefault(name, []).append(st)
                 keep[f"{name}_s{s}"] = st
@@ -130,7 +167,9 @@ def main():
                     keep["AE-100_s0_maps"] = mt.astype(np.float16)
                 print(f"[test] {cat} {name:12s} s{s} AUROC {r['auroc']:.3f} pixel {r['pixel_auroc']:.3f}", flush=True)
         OUT.mkdir(parents=True, exist_ok=True)
-        np.savez_compressed(OUT / f"test_scores_{cat}.npz", images=X, masks=M, **keep)
+        np.savez_compressed(OUT / f"test_scores_{cat}.npz", images=X, masks=M, **keep)  # local only (has images)
+        for tag, d in (("test", ex_test), ("calib", ex_cal), ("val", ex_val)):
+            write_scores_csv(OUT / "scores" / f"scores_{tag}_{cat}.csv", d)
 
         # seed-averaged bootstrap: per-config intervals and the hypothesis differences
         boot[cat] = {"y": y, "configs": {}, "diffs": {}}

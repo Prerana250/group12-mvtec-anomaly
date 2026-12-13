@@ -55,6 +55,8 @@ def main():
     ap.add_argument("--batch-size", type=int, default=8)
     ap.add_argument("--threads", type=int, default=2, help="CPU threads (CPU runs only)")
     add_device_arg(ap)
+    ap.add_argument("--out-dir", type=Path, default=ROOT / "results" / "ae",
+                    help="where to write json/npz/pt (reproduction runs use results/reproduction/ae)")
     args = ap.parse_args()
     torch.set_num_threads(args.threads)
     device = get_device(args.device)
@@ -130,7 +132,7 @@ def main():
                    "max_epochs": args.epochs, "patience": args.patience, "augmentation": "none"},
         "history": hist,
     }
-    out = ROOT / "results" / "ae"
+    out = args.out_dir
     out.mkdir(parents=True, exist_ok=True)
     stem = f"{args.category}_p{args.percent}_s{args.seed}"
     (out / f"{stem}.json").write_text(json.dumps(res, indent=1))
