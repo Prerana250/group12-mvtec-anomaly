@@ -10,6 +10,36 @@ progress report and again on a Tesla T4 GPU (11 Dec). The test set is untouched.
   progress report, kept unchanged.
 - Data findings: `DATA_NOTES.md`.
 
+## Streamlit demo
+
+From the repository root, use the project's virtual environment. The app runs on CPU.
+
+```bash
+.venv/bin/python -m pip install -r requirements-demo.txt
+.venv/bin/python -m streamlit run app.py --server.address 127.0.0.1
+```
+
+**Live inspection** scores validation samples or uploaded PNG and JPEG images with the
+full-pool seed-0 models. **Saved benchmark** displays the frozen E12 test artifacts.
+For a recording, select Cable and PatchCore, then show Normal part, Synthetic blotch,
+and Subtle cut-paste. Finish on the Saved benchmark budget sweep.
+
+### Preparing models and samples on another checkout
+
+Use the official MVTec AD data with the committed split manifests, the project's
+[ResNet-18 weights](https://download.pytorch.org/models/resnet18-f37072fd.pth), and, for the
+optional autoencoder, the extracted [reproduction checkpoint release](https://github.com/Prerana250/group12-mvtec-anomaly/releases/tag/reproduction-v1).
+
+```bash
+.venv/bin/python scripts/05_prepare_cache.py --data-root /path/to/mvtec_ad
+.venv/bin/python scripts/17_prepare_demo.py --weights /path/to/resnet18-f37072fd.pth \
+  --ae-dir /path/to/extracted/checkpoints
+```
+
+Omit `--ae-dir` for PatchCore-only setup. The preparation script writes the fitted banks and
+calibrated models to `cache/demo/`. The validation images stay in the local cache. Restart
+Streamlit after regenerating assets. The saved benchmark also works without the local models.
+
 ## Week 1 checklist (run in order)
 
 | Step | Command | What it produces |
